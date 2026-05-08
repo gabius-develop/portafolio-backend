@@ -870,9 +870,15 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   height: auto;
 }
 
-.arch-path {
-  stroke-dasharray: 1000;
-  stroke-dashoffset: 1000;
+/* Paths and nodes start hidden; CSS transition reveals them via .arch-visible class */
+.arch-path,
+.arch-node {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.arch-path.arch-visible,
+.arch-node.arch-visible {
+  opacity: 1;
 }
 
 .arch-node .node-rect {
@@ -883,6 +889,15 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .node-rect--main {
   filter: drop-shadow(0 0 8px rgba(0,212,255,0.3));
+}
+
+/* API node continuous pulse via CSS keyframe */
+@keyframes arch-pulse {
+  0%, 100% { opacity: 0.65; }
+  50%       { opacity: 1; }
+}
+.node-rect--main.pulsing {
+  animation: arch-pulse 1.8s ease-in-out infinite;
 }
 
 /* ── Features grid ──────────────────────────────────────────── */

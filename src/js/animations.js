@@ -134,50 +134,46 @@ export function skillCardsEntrance() {
 /* ─────────────────────────────────────────────────────────────
    ARCHITECTURE SVG — draw paths
    ───────────────────────────────────────────────────────────── */
+// Runs only once per page load to avoid duplicate dot loops
+let _archDrawn = false;
+
 export function drawArchitecture() {
-  const paths = document.querySelectorAll('.arch-path');
+  if (_archDrawn) return;
+  _archDrawn = true;
 
-  // Set each path's dasharray to its own length so they all draw from zero
-  paths.forEach((path) => {
-    const length = path.getTotalLength?.() ?? 300;
-    path.style.strokeDasharray  = String(length);
-    path.style.strokeDashoffset = String(length);
-  });
+  // Helper: add .arch-visible (CSS transition) to multiple elements after a delay
+  const show = (selectors, delay) => {
+    setTimeout(() => {
+      selectors.forEach(sel =>
+        document.querySelectorAll(sel).forEach(el => el.classList.add('arch-visible'))
+      );
+    }, delay);
+  };
 
-  // Animate all paths from their current (full) dashoffset to 0
-  paths.forEach((path, i) => {
-    const length = parseFloat(path.style.strokeDashoffset) || 300;
-    animate(path, {
-      strokeDashoffset: [length, 0],
-      duration:  1000,
-      delay:     i * 150,
-      ease:      'inOutExpo',
-    });
-  });
+  // Sequential reveal that tells the data-flow story:
+  // Inputs first → core API → queues/DB → workers/cache → feedback paths
+  show(['#node-frontend', '#node-channels'],          0);
+  show(['#p-fe-api', '#p-ch-api'],                  450);
+  show(['#node-api'],                                750);
+  show(['#p-api-q', '#p-api-db'],                  1050);
+  show(['#node-queue', '#node-db'],                 1300);
+  show(['#p-q-redis', '#p-q-worker'],               1550);
+  show(['#node-redis', '#node-worker'],              1800);
+  show(['#p-w-db', '#p-socket', '#p-redis-socket'], 2050);
 
-  // Nodes pop in
-  animate('.arch-node', {
-    opacity:   [0, 1],
-    scale:     [0.7, 1],
-    duration:  600,
-    delay:     stagger(120, { start: 400 }),
-    ease:      'outBack',
-  });
+  // Start CSS pulse on the API rect once it's visible
+  setTimeout(() => {
+    document.querySelector('#node-api .node-rect--main')?.classList.add('pulsing');
+  }, 1400);
 
-  // Pulse main node
-  animate('#node-api .node-rect--main', {
-    opacity:  [0.7, 1],
-    duration: 1500,
-    loop:     true,
-    direction:'alternate',
-    ease:     'inOutSine',
-  });
-
-  // Animate flow dots
-  animateFlowDot('dot1', '#p-fe-api',  1000, 2200);
-  animateFlowDot('dot2', '#p-api-q',   1400, 2400);
-  animateFlowDot('dot3', '#p-q-worker',1800, 2600);
-  animateFlowDot('dot4', '#p-api-db',  1600, 2800);
+  // Flow dots start after the whole diagram is revealed (~2.7s)
+  setTimeout(() => {
+    animateFlowDot('dot1', '#p-fe-api',    0,   2200);
+    animateFlowDot('dot2', '#p-api-q',    300,  2400);
+    animateFlowDot('dot3', '#p-q-worker', 600,  2600);
+    animateFlowDot('dot4', '#p-api-db',   450,  2800);
+    animateFlowDot('dot5', '#p-ch-api',   150,  2000);
+  }, 2700);
 }
 
 function animateFlowDot(dotId, pathId, startDelay, loopDelay) {
