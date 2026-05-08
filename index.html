@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Full Stack Developer</title>
+  <meta name="description"
+    content="Portfolio de desarrollador Full Stack especializado en sistemas distribuidos, tiempo real y arquitecturas escalables." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="src/css/style.css" />
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════ NAV ═══════════════════════════════ -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#hero" class="nav__logo">
+        <span class="logo__bracket">{</span>
+        <span class="logo__text">DEV</span>
+        <span class="logo__bracket">}</span>
+      </a>
+
+      <ul class="nav__links">
+        <li><a href="#about" class="nav__link">Sobre mí</a></li>
+        <li><a href="#skills" class="nav__link">Stack</a></li>
+        <li><a href="#project" class="nav__link">Proyecto</a></li>
+        <li><a href="#patterns" class="nav__link">Patrones</a></li>
+        <li><a href="#contact" class="nav__link nav__link--cta">Contacto</a></li>
+      </ul>
+
+      <button class="nav__burger" id="nav-burger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+  <section id="hero" class="hero">
+    <canvas id="particles-canvas" class="hero__canvas"></canvas>
+
+    <div class="hero__grid">
+      <!-- Left: texto -->
+      <div class="hero__text">
+        <div class="hero__badge" id="hero-badge">
+          <span class="badge__dot"></span>
+          Disponible para proyectos
+        </div>
+
+        <h1 class="hero__title">
+
+          <span class="title__name" id="hero-name">Gabriel Torres</span>
+          <span class="title__role">
+            <span class="role__line" id="role-line">Full Stack Developer</span>
+          </span>
+        </h1>
+
+        <p class="hero__sub" id="hero-sub">
+          Arquitecto de sistemas distribuidos en tiempo real.<br />
+          Especialista en mensajería multicanal, colas asíncronas y WebSockets.
+        </p>
+
+        <div class="hero__stats" id="hero-stats">
+          <div class="hstat">
+            <span class="hstat__n" data-target="30">0</span><span class="hstat__unit">+</span>
+            <span class="hstat__l">Endpoints REST</span>
+          </div>
+          <div class="hstat">
+            <span class="hstat__n" data-target="4">0</span>
+            <span class="hstat__l">Colas Asíncronas</span>
+          </div>
+          <div class="hstat">
+            <span class="hstat__n" data-target="3">0</span>
+            <span class="hstat__l">Integraciones API</span>
+          </div>
+          <div class="hstat">
+            <span class="hstat__n" data-target="8">0</span>
+            <span class="hstat__l">Design Patterns</span>
+          </div>
+        </div>
+
+        <div class="hero__cta" id="hero-cta">
+          <a href="#project" class="btn btn--primary">
+            <span>Ver Proyecto</span>
+            <svg viewBox="0 0 20 20" fill="none">
+              <path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a href="#contact" class="btn btn--ghost">Contactar</a>
+        </div>
+      </div>
+
+      <!-- Right: terminal animado -->
+      <div class="hero__visual" id="hero-visual">
+        <div class="terminal">
+          <div class="terminal__topbar">
+            <span class="tb__dot tb__dot--red"></span>
+            <span class="tb__dot tb__dot--yellow"></span>
+            <span class="tb__dot tb__dot--green"></span>
+            <span class="tb__title">crm-messaging — bash</span>
+          </div>
+          <div class="terminal__body">
+            <div id="terminal-output" class="terminal__code"></div>
+            <span class="terminal__cursor" id="terminal-cursor">▮</span>
+          </div>
+        </div>
+
+        <div class="hero__floating-tags" id="floating-tags">
+          <span class="ftag ftag--1">Node.js</span>
+          <span class="ftag ftag--2">PostgreSQL</span>
+          <span class="ftag ftag--3">Socket.io</span>
+          <span class="ftag ftag--4">Redis</span>
+          <span class="ftag ftag--5">Next.js</span>
+          <span class="ftag ftag--6">TypeScript</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="#about" class="hero__scroll" id="hero-scroll" aria-label="Scroll down">
+      <span class="scroll__text">Scroll</span>
+      <span class="scroll__line"></span>
+    </a>
+  </section>
+
+  <!-- ═══════════════════════════════ ABOUT ═══════════════════════════════ -->
+  <section id="about" class="section section--dark">
+    <div class="container">
+      <div class="about__grid">
+        <div class="about__left reveal-left">
+          <span class="section__tag">01 — Sobre mí</span>
+          <h2 class="section__title">Construyo sistemas que <em>escalan</em></h2>
+          <p class="about__para">
+            Desarrollador Full Stack con dominio profundo de arquitecturas backend complejas:
+            colas de trabajo asíncronas, WebSockets en tiempo real, sistemas multi-tenant y
+            patrones de diseño orientados a la producción.
+          </p>
+          <p class="about__para">
+            Mi proyecto más reciente es <strong>CRM Messaging</strong> — una plataforma
+            multicanal completa (tipo Chatwoot / Intercom) construida desde cero con
+            Fastify, Prisma, BullMQ, Socket.io y Next.js 16.
+          </p>
+          <div class="about__highlights">
+            <div class="ah__item">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Arquitectura monorepo con Turborepo
+            </div>
+            <div class="ah__item">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Integración WhatsApp Business, Telegram y Messenger
+            </div>
+            <div class="ah__item">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Tiempo real con Socket.io + Redis Adapter
+            </div>
+            <div class="ah__item">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Seguridad: JWT, RBAC, rate limiting, GDPR
+            </div>
+          </div>
+        </div>
+
+        <div class="about__right reveal-right">
+          <div class="about__card-stack">
+            <div class="acard acard--back"></div>
+            <div class="acard acard--mid"></div>
+            <div class="acard acard--front">
+              <div class="acard__icon">⚡</div>
+              <div class="acard__metric">
+                <span class="metric__n" data-target="100">0</span>
+                <span class="metric__unit">%</span>
+              </div>
+              <span class="acard__label">TypeScript</span>
+              <div class="acard__bar">
+                <div class="acard__bar-fill" style="--w:100%"></div>
+              </div>
+
+              <div class="acard__metric" style="margin-top:1.5rem">
+                <span class="metric__n" data-target="95">0</span>
+                <span class="metric__unit">%</span>
+              </div>
+              <span class="acard__label">Backend (Fastify / Node.js)</span>
+              <div class="acard__bar">
+                <div class="acard__bar-fill" style="--w:95%"></div>
+              </div>
+
+              <div class="acard__metric" style="margin-top:1.5rem">
+                <span class="metric__n" data-target="90">0</span>
+                <span class="metric__unit">%</span>
+              </div>
+              <span class="acard__label">Frontend (Next.js / React)</span>
+              <div class="acard__bar">
+                <div class="acard__bar-fill" style="--w:90%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ SKILLS ═══════════════════════════════ -->
+  <section id="skills" class="section">
+    <div class="container">
+      <span class="section__tag text-center" style="display:block">02 — Stack tecnológico</span>
+      <h2 class="section__title text-center">Tecnologías que domino</h2>
+      <p class="section__sub text-center">Cada herramienta elegida por razones técnicas concretas, no por tendencia.</p>
+
+      <div class="skills__categories">
+
+        <!-- BACKEND -->
+        <div class="skill-cat reveal-up" style="--delay:0ms">
+          <h3 class="skill-cat__title">
+            <span class="cat__icon">⚙️</span> Backend
+          </h3>
+          <div class="skill-cat__grid">
+            <div class="skill-card" data-tooltip="3–4× más rápido que Express. Validación JSON Schema integrada.">
+              <div class="sc__icon sc__icon--node">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 1.85c-.27 0-.55.07-.78.2L3.78 6.35a1.56 1.56 0 00-.78 1.35v7.6c0 .56.3 1.07.78 1.35l1.9 1.1c.91.45 1.24.45 1.65.45 1.35 0 2.12-.82 2.12-2.24V7.7c0-.12-.1-.22-.22-.22h-.97c-.12 0-.22.1-.22.22v7.26c0 .63-.65 1.26-1.7.73L4.7 14.6a.1.1 0 01-.05-.09v-7.6a.1.1 0 01.05-.09l7.44-4.3a.1.1 0 01.1 0l7.44 4.3a.1.1 0 01.05.09v7.6a.1.1 0 01-.05.09l-7.44 4.3a.1.1 0 01-.1 0L9.9 17.88c-.09-.05-.2-.06-.3-.03-.82.46-.97.52-1.74.78-.19.07-.48.17.1.5l2.4 1.41c.24.14.5.21.78.21s.54-.07.78-.21l7.44-4.3c.48-.28.78-.8.78-1.35v-7.6c0-.56-.3-1.07-.78-1.35L12.78 2.05a1.58 1.58 0 00-.78-.2zm1.95 5.43c-2.15 0-3.42.9-3.42 2.42 0 1.64 1.24 2.09 3.27 2.3 2.4.23 2.6.58 2.6 1.04 0 .8-.65 1.14-2.16 1.14-1.9 0-2.32-.48-2.46-1.42-.02-.12-.12-.21-.25-.21h-1c-.14 0-.25.11-.25.25 0 1.44.79 3.16 3.96 3.16 2.37 0 3.73-.93 3.73-2.57 0-1.62-1.1-2.05-3.4-2.35-2.32-.31-2.47-.46-2.47-.99 0-.44.2-1.03 1.87-1.03 1.5 0 2.05.32 2.28 1.33.02.13.13.22.27.22h1c.07 0 .14-.03.19-.08s.07-.12.06-.19c-.26-1.97-1.47-2.06-3.62-2.06" />
+                </svg>
+              </div>
+              <span class="sc__name">Node.js</span>
+              <span class="sc__sub">Runtime</span>
+            </div>
+
+            <div class="skill-card" data-tooltip="Framework Fastify con plugins: cors, jwt, helmet, rate-limit.">
+              <div class="sc__icon sc__icon--fastify">⚡</div>
+              <span class="sc__name">Fastify</span>
+              <span class="sc__sub">API Framework</span>
+            </div>
+
+            <div class="skill-card" data-tooltip="Type-safety total. Migraciones automáticas. SQL injection proof.">
+              <div class="sc__icon sc__icon--prisma">◆</div>
+              <span class="sc__name">Prisma ORM</span>
+              <span class="sc__sub">Database ORM</span>
+            </div>
+
+            <div class="skill-card" data-tooltip="Validación runtime + tipos TypeScript automáticos desde un schema.">
+              <div class="sc__icon sc__icon--zod">Z</div>
+              <span class="sc__name">Zod</span>
+              <span class="sc__sub">Validación</span>
+            </div>
+
+            <div class="skill-card" data-tooltip="Colas asíncronas con reintentos, backoff exponencial y concurrencia.">
+              <div class="sc__icon sc__icon--bull">🐂</div>
+              <span class="sc__name">BullMQ</span>
+              <span class="sc__sub">Job Queues</span>
+            </div>
+
+            <div class="skill-card" data-tooltip="WebSockets bidireccionales + Redis Adapter para escala horizontal.">
+              <div class="sc__icon sc__icon--socket">🔌</div>
+              <span class="sc__name">Socket.io</span>
+              <span class="sc__sub">Real-time</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- FRONTEND -->
+        <div class="skill-cat reveal-up" style="--delay:100ms">
+          <h3 class="skill-cat__title">
+            <span class="cat__icon">🖥️</span> Frontend
+          </h3>
+          <div class="skill-cat__grid">
+            <div class="skill-card" data-tooltip="App Router, Server Components, proxy API integrado.">
+              <div class="sc__icon sc__icon--next">▲</div>
+              <span class="sc__name">Next.js 16</span>
+              <span class="sc__sub">React Framework</span>
+            </div>
+
+            <div class="skill-card" data-tooltip="Caché automático, stale-while-revalidate, invalidación de queries.">
+              <div class="sc__icon sc__icon--query">⚛</div>
+              <span class="sc__name">TanStack Query</span>
+              <span class="sc__sub">Server State</span>
+            </div>
+
+            <div class="skill-card" data-tooltip="Estado global sin boilerplate. 1KB. TypeScript excelente.">
+              <div class="sc__icon sc__icon--zustand">🐻</div>
+              <span class="sc__name">Zustand</span>
+              <span class="sc__sub">Global State</span>
+            </div>
+
+            <div class="skill-card" data-tooltip="Clases utilitarias, tree-shaking, colocación de estilos.">
+              <div class="sc__icon sc__icon--tailwind">🌊</div>
+              <span class="sc__name">Tailwind v4</span>
+              <span class="sc__sub">CSS Framework</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- INFRAESTRUCTURA -->
+        <div class="skill-cat reveal-up" style="--delay:200ms">
+          <h3 class="skill-cat__title">
+            <span class="cat__icon">🏗️</span> Infraestructura & DB
+          </h3>
+          <div class="skill-cat__grid">
+            <div class="skill-card" data-tooltip="Transacciones ACID, JSON nativo, índices compuestos.">
+              <div class="sc__icon sc__icon--pg">🐘</div>
+              <span class="sc__name">PostgreSQL</span>
+              <span class="sc__sub">Base de datos</span>
+            </div>
+
+            <div class="skill-card" data-tooltip="Message broker para BullMQ + adapter pub/sub para Socket.io.">
+              <div class="sc__icon sc__icon--redis">📦</div>
+              <span class="sc__name">Redis</span>
+              <span class="sc__sub">Cache & Broker</span>
+            </div>
+
+            <div class="skill-card" data-tooltip="Monorepo: un repo, múltiples apps, tipos compartidos sin duplicar.">
+              <div class="sc__icon sc__icon--turbo">🚀</div>
+              <span class="sc__name">Turborepo</span>
+              <span class="sc__sub">Monorepo</span>
+            </div>
+
+            <div class="skill-card" data-tooltip="Ambientes aislados. Un comando levanta toda la infraestructura.">
+              <div class="sc__icon sc__icon--docker">🐳</div>
+              <span class="sc__name">Docker</span>
+              <span class="sc__sub">Containers</span>
+            </div>
+
+            <div class="skill-card" data-tooltip="Type-safety end-to-end. Tipos compartidos entre API y frontend.">
+              <div class="sc__icon sc__icon--ts">TS</div>
+              <span class="sc__name">TypeScript</span>
+              <span class="sc__sub">Lenguaje</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ PROJECT ═══════════════════════════════ -->
+  <section id="project" class="section section--dark">
+    <div class="container">
+      <span class="section__tag text-center" style="display:block">03 — Proyecto destacado</span>
+      <h2 class="section__title text-center">CRM Messaging</h2>
+      <p class="section__sub text-center">
+        Plataforma de atención al cliente multicanal — tipo Chatwoot / Intercom — construida desde cero.
+      </p>
+
+      <!-- Tabs -->
+      <div class="project__tabs" id="project-tabs">
+        <button class="ptab ptab--active" data-tab="architecture">Arquitectura</button>
+        <button class="ptab" data-tab="features">Funcionalidades</button>
+        <button class="ptab" data-tab="integrations">Integraciones</button>
+        <button class="ptab" data-tab="security">Seguridad</button>
+      </div>
+
+      <!-- Tab: Architecture -->
+      <div class="tab-panel tab-panel--active" id="tab-architecture">
+        <div class="arch__wrapper">
+          <svg id="arch-svg" class="arch__svg" viewBox="0 0 860 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- ─── Background grid ─── -->
+            <defs>
+              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(0,212,255,0.04)" stroke-width="1" />
+              </pattern>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+              <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#00d4ff" opacity="0.7" />
+              </marker>
+              <marker id="arrow-purple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#9333ea" opacity="0.7" />
+              </marker>
+              <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#22c55e" opacity="0.7" />
+              </marker>
+            </defs>
+            <rect width="860" height="480" fill="url(#grid)" />
+
+            <!-- ─── PATHS (connections) ─── -->
+            <!-- Channels → API -->
+            <path id="p-ch-api" d="M 195 360 L 300 240" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="6 4"
+              marker-end="url(#arrow-green)" opacity="0.6" class="arch-path" />
+            <!-- API → Queue -->
+            <path id="p-api-q" d="M 430 200 L 560 200" stroke="#00d4ff" stroke-width="1.5" marker-end="url(#arrow)"
+              opacity="0.7" class="arch-path" />
+            <!-- API → DB -->
+            <path id="p-api-db" d="M 380 240 L 380 340" stroke="#00d4ff" stroke-width="1.5" marker-end="url(#arrow)"
+              opacity="0.7" class="arch-path" />
+            <!-- Queue → Redis -->
+            <path id="p-q-redis" d="M 615 230 L 615 310" stroke="#9333ea" stroke-width="1.5"
+              marker-end="url(#arrow-purple)" opacity="0.6" class="arch-path" />
+            <!-- Queue → Worker -->
+            <path id="p-q-worker" d="M 660 200 L 760 200" stroke="#00d4ff" stroke-width="1.5" marker-end="url(#arrow)"
+              opacity="0.7" class="arch-path" />
+            <!-- Worker → DB -->
+            <path id="p-w-db" d="M 800 230 L 430 370" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="5 3"
+              marker-end="url(#arrow-green)" opacity="0.5" class="arch-path" />
+            <!-- Frontend → API -->
+            <path id="p-fe-api" d="M 160 140 L 300 190" stroke="#00d4ff" stroke-width="1.5" marker-end="url(#arrow)"
+              opacity="0.7" class="arch-path" />
+            <!-- API → Socket → Frontend -->
+            <path id="p-socket" d="M 350 180 Q 250 100 180 160" stroke="#9333ea" stroke-width="1.5"
+              stroke-dasharray="4 3" marker-end="url(#arrow-purple)" opacity="0.6" class="arch-path" />
+            <!-- Redis → Socket.io -->
+            <path id="p-redis-socket" d="M 580 340 L 350 400" stroke="#9333ea" stroke-width="1.5" stroke-dasharray="5 3"
+              marker-end="url(#arrow-purple)" opacity="0.5" class="arch-path" />
+
+            <!-- ─── NODES ─── -->
+            <!-- Frontend -->
+            <g id="node-frontend" class="arch-node" transform="translate(40,100)">
+              <rect x="0" y="0" width="145" height="70" rx="10" fill="#0d1117" stroke="#00d4ff" stroke-width="1.5"
+                class="node-rect" />
+              <text x="72" y="25" text-anchor="middle" fill="#00d4ff" font-family="JetBrains Mono,monospace"
+                font-size="11" font-weight="600">FRONTEND</text>
+              <text x="72" y="42" text-anchor="middle" fill="#8080a0" font-family="Inter,sans-serif"
+                font-size="10">Next.js 16 + React 19</text>
+              <text x="72" y="57" text-anchor="middle" fill="#8080a0" font-family="Inter,sans-serif"
+                font-size="10">Zustand · TanStack Query</text>
+            </g>
+
+            <!-- API Backend -->
+            <g id="node-api" class="arch-node" transform="translate(280,160)">
+              <rect x="0" y="0" width="160" height="75" rx="10" fill="#0d1117" stroke="#00d4ff" stroke-width="2"
+                filter="url(#glow)" class="node-rect node-rect--main" />
+              <text x="80" y="26" text-anchor="middle" fill="#00d4ff" font-family="JetBrains Mono,monospace"
+                font-size="11" font-weight="700">BACKEND API</text>
+              <text x="80" y="43" text-anchor="middle" fill="#8080a0" font-family="Inter,sans-serif"
+                font-size="10">Fastify · Node.js</text>
+              <text x="80" y="58" text-anchor="middle" fill="#8080a0" font-family="Inter,sans-serif" font-size="10">JWT
+                · RBAC · Helmet</text>
+            </g>
+
+            <!-- BullMQ Queue -->
+            <g id="node-queue" class="arch-node" transform="translate(540,160)">
+              <rect x="0" y="0" width="150" height="70" rx="10" fill="#0d1117" stroke="#9333ea" stroke-width="1.5"
+                class="node-rect" />
+              <text x="75" y="25" text-anchor="middle" fill="#9333ea" font-family="JetBrains Mono,monospace"
+                font-size="11" font-weight="600">JOB QUEUES</text>
+              <text x="75" y="42" text-anchor="middle" fill="#8080a0" font-family="Inter,sans-serif"
+                font-size="10">BullMQ · 4 queues</text>
+              <text x="75" y="57" text-anchor="middle" fill="#8080a0" font-family="Inter,sans-serif"
+                font-size="10">Retry · Backoff exp.</text>
+            </g>
+
+            <!-- Worker -->
+            <g id="node-worker" class="arch-node" transform="translate(745,160)">
+              <rect x="0" y="0" width="100" height="70" rx="10" fill="#0d1117" stroke="#9333ea" stroke-width="1.5"
+                class="node-rect" />
+              <text x="50" y="25" text-anchor="middle" fill="#9333ea" font-family="JetBrains Mono,monospace"
+                font-size="11" font-weight="600">WORKERS</text>
+              <text x="50" y="42" text-anchor="middle" fill="#8080a0" font-family="Inter,sans-serif"
+                font-size="10">webhook</text>
+              <text x="50" y="57" text-anchor="middle" fill="#8080a0" font-family="Inter,sans-serif"
+                font-size="10">msg-send</text>
+            </g>
+
+            <!-- PostgreSQL -->
+            <g id="node-db" class="arch-node" transform="translate(290,330)">
+              <rect x="0" y="0" width="150" height="70" rx="10" fill="#0d1117" stroke="#22c55e" stroke-width="1.5"
+                class="node-rect" />
+              <text x="75" y="25" text-anchor="middle" fill="#22c55e" font-family="JetBrains Mono,monospace"
+                font-size="11" font-weight="600">POSTGRESQL</text>
+              <text x="75" y="42" text-anchor="middle" fill="#8080a0" font-family="Inter,sans-serif"
+                font-size="10">Prisma ORM</text>
+              <text x="75" y="57" text-anchor="middle" fill="#8080a0" font-family="Inter,sans-serif" font-size="10">14
+                tablas · ACID</text>
+            </g>
+
+            <!-- Redis -->
+            <g id="node-redis" class="arch-node" transform="translate(560,305)">
+              <rect x="0" y="0" width="130" height="70" rx="10" fill="#0d1117" stroke="#f59e0b" stroke-width="1.5"
+                class="node-rect" />
+              <text x="65" y="25" text-anchor="middle" fill="#f59e0b" font-family="JetBrains Mono,monospace"
+                font-size="11" font-weight="600">REDIS</text>
+              <text x="65" y="42" text-anchor="middle" fill="#8080a0" font-family="Inter,sans-serif"
+                font-size="10">Queue broker</text>
+              <text x="65" y="57" text-anchor="middle" fill="#8080a0" font-family="Inter,sans-serif"
+                font-size="10">Socket.io adapter</text>
+            </g>
+
+            <!-- Channels -->
+            <g id="node-channels" class="arch-node" transform="translate(40,320)">
+              <rect x="0" y="0" width="155" height="90" rx="10" fill="#0d1117" stroke="#22c55e" stroke-width="1.5"
+                class="node-rect" />
+              <text x="77" y="22" text-anchor="middle" fill="#22c55e" font-family="JetBrains Mono,monospace"
+                font-size="11" font-weight="600">CANALES</text>
+              <text x="77" y="40" text-anchor="middle" fill="#8080a0" font-family="Inter,sans-serif"
+                font-size="10">WhatsApp Business</text>
+              <text x="77" y="56" text-anchor="middle" fill="#8080a0" font-family="Inter,sans-serif"
+                font-size="10">Telegram Bot API</text>
+              <text x="77" y="72" text-anchor="middle" fill="#8080a0" font-family="Inter,sans-serif"
+                font-size="10">Facebook Messenger</text>
+            </g>
+
+            <!-- Animated data dots -->
+            <circle id="dot1" r="4" fill="#00d4ff" opacity="0" class="flow-dot" />
+            <circle id="dot2" r="4" fill="#9333ea" opacity="0" class="flow-dot" />
+            <circle id="dot3" r="4" fill="#22c55e" opacity="0" class="flow-dot" />
+            <circle id="dot4" r="4" fill="#00d4ff" opacity="0" class="flow-dot" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Tab: Features -->
+      <div class="tab-panel" id="tab-features">
+        <div class="features__grid">
+          <div class="fcard reveal-up" style="--delay:0ms">
+            <div class="fcard__icon">📥</div>
+            <h3>Inbox Unificado</h3>
+            <p>Todos los mensajes de WhatsApp, Telegram y Messenger en una sola interfaz. Filtros por status, agente y
+              prioridad.</p>
+          </div>
+          <div class="fcard reveal-up" style="--delay:80ms">
+            <div class="fcard__icon">⚡</div>
+            <h3>Tiempo Real</h3>
+            <p>WebSockets con Socket.io. Los agentes ven mensajes instantáneos, indicadores de escritura y presencia de
+              otros agentes.</p>
+          </div>
+          <div class="fcard reveal-up" style="--delay:160ms">
+            <div class="fcard__icon">🔄</div>
+            <h3>Colas Asíncronas</h3>
+            <p>4 queues BullMQ: webhook.process, message.send, notification.push, automation.evaluate. Reintentos
+              automáticos con backoff exponencial.</p>
+          </div>
+          <div class="fcard reveal-up" style="--delay:240ms">
+            <div class="fcard__icon">🏢</div>
+            <h3>Multi-Workspace</h3>
+            <p>Soporte SaaS multi-tenant. Cada empresa tiene sus propios datos completamente aislados mediante
+              workspaceId en cada query.</p>
+          </div>
+          <div class="fcard reveal-up" style="--delay:320ms">
+            <div class="fcard__icon">👥</div>
+            <h3>RBAC Granular</h3>
+            <p>5 roles: SUPER_ADMIN, ADMIN, SUPERVISOR, AGENT, READONLY. Más de 20 permisos individuales definidos en
+              permissions.ts.</p>
+          </div>
+          <div class="fcard reveal-up" style="--delay:400ms">
+            <div class="fcard__icon">🤖</div>
+            <h3>Automatizaciones</h3>
+            <p>Reglas automáticas basadas en triggers configurables. Respuestas fuera de horario, asignación automática,
+              plantillas de mensaje.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Integrations -->
+      <div class="tab-panel" id="tab-integrations">
+        <div class="integrations__grid">
+          <div class="icard reveal-up" style="--delay:0ms">
+            <div class="icard__header">
+              <span class="icard__emoji">💬</span>
+              <h3>WhatsApp Business</h3>
+              <span class="icard__badge">Meta Graph API v19</span>
+            </div>
+            <ul class="icard__list">
+              <li>Verificación de webhook con firma HMAC-SHA256</li>
+              <li>Mensajes de texto, imagen, audio, documento, ubicación</li>
+              <li>Plantillas (template messages) con aprobación WABA</li>
+              <li>Status delivery: pending → sent → delivered → read</li>
+            </ul>
+            <div class="icard__code">
+              <pre>POST /webhooks/whatsapp
+x-hub-signature-256: sha256=abc…
+→ Verificación HMAC
+→ 200 OK en &lt;5ms
+→ enqueue('webhook.process')</pre>
+            </div>
+          </div>
+
+          <div class="icard reveal-up" style="--delay:100ms">
+            <div class="icard__header">
+              <span class="icard__emoji">✈️</span>
+              <h3>Telegram Bot API</h3>
+              <span class="icard__badge">Bot API v7</span>
+            </div>
+            <ul class="icard__list">
+              <li>Setup automático de webhook con un endpoint</li>
+              <li>Soporte para texto, foto, audio, documento, sticker</li>
+              <li>Envío con parse_mode HTML y MarkdownV2</li>
+              <li>Extracción de username y avatar del contacto</li>
+            </ul>
+            <div class="icard__code">
+              <pre>POST /api/channels/:id/telegram/setup-webhook
+→ api.telegram.org/setWebhook
+→ URL: /webhooks/telegram/{botToken}</pre>
+            </div>
+          </div>
+
+          <div class="icard reveal-up" style="--delay:200ms">
+            <div class="icard__header">
+              <span class="icard__emoji">📘</span>
+              <h3>Facebook Messenger</h3>
+              <span class="icard__badge">Graph API</span>
+            </div>
+            <ul class="icard__list">
+              <li>Verificación de webhook con verify_token</li>
+              <li>Procesamiento de mensajes de página de Facebook</li>
+              <li>Patrón Adapter normaliza al formato InboundMessage</li>
+              <li>Misma lógica de procesamiento que WhatsApp y Telegram</li>
+            </ul>
+            <div class="icard__code">
+              <pre>telegram.adapter.ts  ─┐
+whatsapp.adapter.ts  ─┼→ InboundMessage
+messenger.adapter.ts ─┘   (formato interno)</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Security -->
+      <div class="tab-panel" id="tab-security">
+        <div class="security__grid">
+          <div class="scard reveal-left" style="--delay:0ms">
+            <div class="scard__icon">🔑</div>
+            <h3>JWT Dual Token</h3>
+            <p>Access token (15 min) + Refresh token (30 días). Si el access token es robado, expira en 15 minutos. El
+              refresh se puede revocar en base de datos.</p>
+            <div class="scard__detail">
+              <span class="detail__tag">accessToken: 15min</span>
+              <span class="detail__tag">refreshToken: 30d en DB</span>
+            </div>
+          </div>
+
+          <div class="scard reveal-left" style="--delay:100ms">
+            <div class="scard__icon">🛡️</div>
+            <h3>Rate Limiting</h3>
+            <p>100 peticiones por minuto por IP usando @fastify/rate-limit. Respuesta 429 con tiempo de espera incluido
+              en la respuesta.</p>
+            <div class="scard__detail">
+              <span class="detail__tag">100 req/min/IP</span>
+              <span class="detail__tag">@fastify/rate-limit</span>
+            </div>
+          </div>
+
+          <div class="scard reveal-left" style="--delay:200ms">
+            <div class="scard__icon">🔒</div>
+            <h3>Security Headers</h3>
+            <p>@fastify/helmet agrega automáticamente: CSP, X-Frame-Options, HSTS, X-Content-Type-Options. Previene XSS
+              y clickjacking.</p>
+            <div class="scard__detail">
+              <span class="detail__tag">CSP</span>
+              <span class="detail__tag">HSTS</span>
+              <span class="detail__tag">X-Frame-Options</span>
+            </div>
+          </div>
+
+          <div class="scard reveal-right" style="--delay:0ms">
+            <div class="scard__icon">🏷️</div>
+            <h3>RBAC Middleware</h3>
+            <p>Cada endpoint define su permiso requerido. authenticate() verifica JWT, authorize('perm') verifica rol.
+              Un solo lugar para definir reglas.</p>
+            <div class="scard__detail">
+              <span class="detail__tag">authenticate.ts</span>
+              <span class="detail__tag">authorize('conversations:update')</span>
+            </div>
+          </div>
+
+          <div class="scard reveal-right" style="--delay:100ms">
+            <div class="scard__icon">🔏</div>
+            <h3>HMAC-SHA256</h3>
+            <p>Todos los webhooks de Meta (WhatsApp/Messenger) se verifican con firma HMAC-SHA256 antes de procesar.
+              Imposible falsificar un webhook.</p>
+            <div class="scard__detail">
+              <span class="detail__tag">crypto.createHmac('sha256')</span>
+              <span class="detail__tag">x-hub-signature-256</span>
+            </div>
+          </div>
+
+          <div class="scard reveal-right" style="--delay:200ms">
+            <div class="scard__icon">⚖️</div>
+            <h3>GDPR Compliance</h3>
+            <p>Soft delete con anonimización: name='[Eliminado]', phone=null, email=null. Preserva integridad
+              referencial sin datos personales.</p>
+            <div class="scard__detail">
+              <span class="detail__tag">isAnonymized: true</span>
+              <span class="detail__tag">AuditLog table</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ PATTERNS ═══════════════════════════════ -->
+  <section id="patterns" class="section">
+    <div class="container">
+      <span class="section__tag text-center" style="display:block">04 — Patrones de diseño</span>
+      <h2 class="section__title text-center">Decisiones técnicas documentadas</h2>
+      <p class="section__sub text-center">No solo código que funciona — código que tiene razones.</p>
+
+      <div class="patterns__grid">
+
+        <div class="pcard reveal-up" style="--delay:0ms">
+          <div class="pcard__number">01</div>
+          <div class="pcard__content">
+            <h3>Worker Queue</h3>
+            <div class="pcard__problem">
+              <span class="prob__label">Problema</span>
+              <p>WhatsApp requiere respuesta HTTP en &lt;5s. Procesar un webhook (DB, WebSocket, lógica) puede tardar
+                más.</p>
+            </div>
+            <div class="pcard__solution">
+              <span class="sol__label">Solución</span>
+              <p>Responder 200 OK en 10ms, encolar el trabajo. Worker procesa en background con 5 reintentos
+                automáticos.</p>
+            </div>
+          </div>
+          <div class="pcard__flow">
+            <span class="flow__step">Webhook</span>
+            <span class="flow__arrow">→</span>
+            <span class="flow__step">200 OK</span>
+            <span class="flow__arrow">→</span>
+            <span class="flow__step">Enqueue</span>
+            <span class="flow__arrow">→</span>
+            <span class="flow__step">Worker</span>
+          </div>
+        </div>
+
+        <div class="pcard reveal-up" style="--delay:80ms">
+          <div class="pcard__number">02</div>
+          <div class="pcard__content">
+            <h3>Adapter Pattern</h3>
+            <div class="pcard__problem">
+              <span class="prob__label">Problema</span>
+              <p>Telegram, WhatsApp y Messenger envían webhooks con estructuras JSON completamente diferentes.</p>
+            </div>
+            <div class="pcard__solution">
+              <span class="sol__label">Solución</span>
+              <p>Cada canal tiene su adapter que normaliza al formato interno <code>InboundMessage</code>. El resto del
+                sistema es agnóstico al canal.</p>
+            </div>
+          </div>
+          <div class="pcard__flow">
+            <span class="flow__step">telegram.*</span>
+            <span class="flow__arrow">→</span>
+            <span class="flow__step">adapter</span>
+            <span class="flow__arrow">→</span>
+            <span class="flow__step">InboundMsg</span>
+          </div>
+        </div>
+
+        <div class="pcard reveal-up" style="--delay:160ms">
+          <div class="pcard__number">03</div>
+          <div class="pcard__content">
+            <h3>Optimistic UI</h3>
+            <div class="pcard__problem">
+              <span class="prob__label">Problema</span>
+              <p>Esperar confirmación del canal externo antes de mostrar el mensaje enviado hace la UI sentirse lenta.
+              </p>
+            </div>
+            <div class="pcard__solution">
+              <span class="sol__label">Solución</span>
+              <p>Mostrar el mensaje inmediatamente con estado "pending" ⏰. WebSocket actualiza a "sent" ✓ cuando
+                confirma el canal.</p>
+            </div>
+          </div>
+          <div class="pcard__flow">
+            <span class="flow__step">pending ⏰</span>
+            <span class="flow__arrow">→</span>
+            <span class="flow__step">sent ✓</span>
+            <span class="flow__arrow">→</span>
+            <span class="flow__step">read ✓✓</span>
+          </div>
+        </div>
+
+        <div class="pcard reveal-up" style="--delay:240ms">
+          <div class="pcard__number">04</div>
+          <div class="pcard__content">
+            <h3>Monorepo</h3>
+            <div class="pcard__problem">
+              <span class="prob__label">Problema</span>
+              <p>Con repos separados, los tipos TypeScript entre API y Frontend se duplican y se dessincronizan.</p>
+            </div>
+            <div class="pcard__solution">
+              <span class="sol__label">Solución</span>
+              <p>Turborepo monorepo con <code>@crm/types</code> compartido. Si un tipo cambia, TypeScript avisa en AMBAS
+                apps en build time.</p>
+            </div>
+          </div>
+          <div class="pcard__flow">
+            <span class="flow__step">@crm/types</span>
+            <span class="flow__arrow">→</span>
+            <span class="flow__step">API</span>
+            <span class="flow__arrow">+</span>
+            <span class="flow__step">Frontend</span>
+          </div>
+        </div>
+
+        <div class="pcard reveal-up" style="--delay:320ms">
+          <div class="pcard__number">05</div>
+          <div class="pcard__content">
+            <h3>Multi-tenancy</h3>
+            <div class="pcard__problem">
+              <span class="prob__label">Problema</span>
+              <p>Múltiples empresas usan el mismo sistema. Sus datos no deben mezclarse bajo ninguna circunstancia.</p>
+            </div>
+            <div class="pcard__solution">
+              <span class="sol__label">Solución</span>
+              <p>Cada tabla tiene <code>workspaceId</code>. El JWT lleva el workspaceId del usuario. El middleware
+                filtra automáticamente cada query.</p>
+            </div>
+          </div>
+          <div class="pcard__flow">
+            <span class="flow__step">JWT</span>
+            <span class="flow__arrow">→</span>
+            <span class="flow__step">workspaceId</span>
+            <span class="flow__arrow">→</span>
+            <span class="flow__step">WHERE filter</span>
+          </div>
+        </div>
+
+        <div class="pcard reveal-up" style="--delay:400ms">
+          <div class="pcard__number">06</div>
+          <div class="pcard__content">
+            <h3>Redis Pub/Sub Scale</h3>
+            <div class="pcard__problem">
+              <span class="prob__label">Problema</span>
+              <p>Con 3 servidores en producción, el usuario en servidor A no recibe WebSocket events procesados por
+                servidor B.</p>
+            </div>
+            <div class="pcard__solution">
+              <span class="sol__label">Solución</span>
+              <p>Socket.io Redis Adapter. Todos los servidores publican y suscriben eventos via Redis pub/sub. Escala
+                horizontal transparente.</p>
+            </div>
+          </div>
+          <div class="pcard__flow">
+            <span class="flow__step">Server A</span>
+            <span class="flow__arrow">→</span>
+            <span class="flow__step">Redis</span>
+            <span class="flow__arrow">→</span>
+            <span class="flow__step">Server B</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ METRICS ═══════════════════════════════ -->
+  <section id="metrics" class="section section--dark section--metrics">
+    <div class="container">
+      <span class="section__tag text-center" style="display:block">05 — Métricas del proyecto</span>
+      <h2 class="section__title text-center">El sistema en números</h2>
+
+      <div class="metrics__grid">
+        <div class="mcard reveal-up" style="--delay:0ms">
+          <div class="mcard__n" data-target="30">0</div>
+          <div class="mcard__label">Endpoints REST</div>
+          <div class="mcard__sub">auth, contacts, conversations, messages, channels, inboxes, labels, users, stats</div>
+        </div>
+        <div class="mcard reveal-up" style="--delay:80ms">
+          <div class="mcard__n" data-target="4">0</div>
+          <div class="mcard__label">Colas BullMQ</div>
+          <div class="mcard__sub">webhook.process · message.send · notification.push · automation.evaluate</div>
+        </div>
+        <div class="mcard reveal-up" style="--delay:160ms">
+          <div class="mcard__n" data-target="14">0</div>
+          <div class="mcard__label">Tablas en DB</div>
+          <div class="mcard__sub">Workspace, User, Channel, Contact, Conversation, Message, Label, Template…</div>
+        </div>
+        <div class="mcard reveal-up" style="--delay:240ms">
+          <div class="mcard__n" data-target="3">0</div>
+          <div class="mcard__label">Canales integrados</div>
+          <div class="mcard__sub">WhatsApp Business API · Telegram Bot · Facebook Messenger</div>
+        </div>
+        <div class="mcard reveal-up" style="--delay:320ms">
+          <div class="mcard__n" data-target="5">0</div>
+          <div class="mcard__label">Roles de usuario</div>
+          <div class="mcard__sub">SUPER_ADMIN · ADMIN · SUPERVISOR · AGENT · READONLY</div>
+        </div>
+        <div class="mcard reveal-up" style="--delay:400ms">
+          <div class="mcard__n" data-target="8">0</div>
+          <div class="mcard__label">Design Patterns</div>
+          <div class="mcard__sub">Worker Queue · Adapter · RBAC · Optimistic UI · Monorepo · Multi-tenancy…</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ CONTACT ═══════════════════════════════ -->
+  <section id="contact" class="section section--contact">
+    <div class="container">
+      <span class="section__tag text-center" style="display:block">06 — Contacto</span>
+      <h2 class="section__title text-center">Hablemos</h2>
+      <p class="section__sub text-center">
+        ¿Tienes un proyecto complejo que requiere sistemas distribuidos, tiempo real o integraciones de
+        mensajería?<br />
+        Estoy disponible para nuevas oportunidades.
+      </p>
+
+      <div class="contact__grid" id="contact-grid">
+        <!-- REEMPLAZA los href y textos con tus datos reales -->
+        <a href="mailto:tu@email.com" class="contact-card reveal-up" style="--delay:0ms">
+          <div class="cc__icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <span class="cc__label">Email</span>
+          <span class="cc__val">tu@email.com</span>
+        </a>
+
+        <a href="https://github.com/tu-usuario" target="_blank" rel="noopener" class="contact-card reveal-up"
+          style="--delay:100ms">
+          <div class="cc__icon">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+          </div>
+          <span class="cc__label">GitHub</span>
+          <span class="cc__val">github.com/tu-usuario</span>
+        </a>
+
+        <a href="https://linkedin.com/in/tu-usuario" target="_blank" rel="noopener" class="contact-card reveal-up"
+          style="--delay:200ms">
+          <div class="cc__icon">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+            </svg>
+          </div>
+          <span class="cc__label">LinkedIn</span>
+          <span class="cc__val">linkedin.com</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <span class="footer__copy">
+        <!-- REEMPLAZA con tu nombre -->
+        © 2026 Tu Nombre — Full Stack Developer
+      </span>
+      <span class="footer__stack">
+        Construido con HTML5 · CSS3 · Vanilla JS · <a href="https://animejs.com" target="_blank" rel="noopener">Anime.js
+          v4</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════ SCRIPTS ═══════════════════════════════ -->
+  <script type="module" src="src/js/main.js"></script>
+</body>
+
+</html>
