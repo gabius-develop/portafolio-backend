@@ -45,10 +45,8 @@ function boot() {
   // 5. Scroll-triggered reveals
   initScrollReveal();
 
-  // 6. Project tabs + architecture diagram on first open
+  // 6. Project tabs (if present)
   initTabs();
-  // Auto-draw on load since architecture tab is default
-  requestAnimationFrame(() => setTimeout(drawArchitecture, 300));
 
   // 7. 3D tilt on skill cards
   init3DTilt();
